@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reported tariff"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "decimals": 3,
+  "insights": true,
+  "units": {
+    "en": "ct/kWh"
+  },
+  "icon": "/assets/energy-icons/flex-rates.svg"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "surplus_below",
+  "title": {
+    "en": "Solar surplus crosses below threshold"
+  },
+  "titleFormatted": {
+    "en": "Grid export crosses below [[watts]] W"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=controller"
+    },
+    {
+      "type": "number",
+      "name": "watts",
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "placeholder": {
+        "en": "Watts"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "surplus",
+      "type": "number",
+      "title": {
+        "en": "Grid export (W)"
+      },
+      "example": 1200
+    }
+  ]
+}

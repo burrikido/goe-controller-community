@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Modbus reads"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "decimals": 0,
+  "insights": false,
+  "icon": "/assets/energy-icons/api.svg"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "community.goe.controller",
+  "version": "0.1.2",
+  "compatibility": ">=12.4.5",
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "sdk": 3,
+  "brandColor": "#087A87",
+  "name": {
+    "en": "go-e Controller Community"
+  },
+  "description": {
+    "en": "Independent local read-only go-e Controller energy meter integration for Homey Pro."
+  },
+  "category": "energy",
+  "tags": {
+    "en": [
+      "go-e",
+      "energy",
+      "solar",
+      "smart meter",
+      "grid"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "permissions": [],
+  "author": {
+    "name": "Community contributors"
+  },
+  "api": {
+    "diagnostics": {
+      "method": "GET",
+      "path": "/diagnostics",
+      "public": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Power"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "decimals": 0,
+  "insights": true,
+  "units": {
+    "en": "W"
+  },
+  "icon": "/assets/energy-icons/current-measurement.svg"
+}

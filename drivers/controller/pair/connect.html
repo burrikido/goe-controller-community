@@ -1,0 +1,38 @@
+<h2 class="homey-title">Connect your go-e Controller</h2>
+<p class="homey-subtitle">Your energy meter stays in charge. The app only reads the local HTTP API v2.</p>
+<form id="connection">
+ <div class="homey-form-group">
+  <label class="homey-form-label" for="found">Discovered controllers</label>
+  <select id="found" class="homey-form-input"><option value="">Enter address manually</option></select>
+ </div>
+ <div class="homey-form-group">
+  <label class="homey-form-label" for="host">Controller IP address (or .local hostname)</label>
+  <input id="host" class="homey-form-input" type="text" placeholder="192.168.1.50" required autocomplete="off">
+ </div>
+ <button type="button" class="homey-button-secondary-full" id="scan">Refresh discovery</button>
+ <button type="submit" class="homey-button-primary-full" id="connect">Test connection and add</button>
+ <p id="result" role="status" aria-live="polite"></p>
+</form>
+<script>
+(function(){
+ const host=document.getElementById('host'), found=document.getElementById('found'), result=document.getElementById('result'),button=document.getElementById('connect');
+ async function discover(){
+   try{
+    const rows=await Homey.emit('discover_controllers');
+    found.replaceChildren(new Option('Enter address manually',''));
+    for(const row of rows)found.add(new Option(row.name+' — '+row.host,row.host));
+    if(rows.length===1&&!host.value){host.value=rows[0].host;found.value=rows[0].host;}
+   }catch{result.textContent='Discovery unavailable. Enter the controller’s LAN IP address.';}
+ }
+ found.addEventListener('change',()=>{if(found.value)host.value=found.value;});
+ document.getElementById('scan').addEventListener('click',discover);discover();
+ document.getElementById('connection').addEventListener('submit',async e=>{
+   e.preventDefault();button.disabled=true;result.textContent='Checking controller and grid readings…';
+   try{
+    const response=await Homey.emit('verify_controller',{host:host.value,interval:10});
+    result.textContent='Verified controller firmware '+response.info.firmware+'; grid '+response.info.grid+' W. Adding…';
+    await Homey.createDevice(response.device);Homey.done();
+   }catch(e){result.textContent=e.message||String(e);button.disabled=false;}
+ });
+})();
+</script>

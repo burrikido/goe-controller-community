@@ -1,0 +1,13 @@
+{
+  "name": "goe-controller-community",
+  "version": "0.1.2",
+  "private": true,
+  "description": "Local go-e Controller energy monitoring for Homey Pro",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

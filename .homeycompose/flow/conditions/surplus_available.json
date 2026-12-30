@@ -1,0 +1,26 @@
+{
+  "id": "surplus_available",
+  "title": {
+    "en": "Grid export !{{is|is not}} at least threshold"
+  },
+  "titleFormatted": {
+    "en": "Grid export !{{is|is not}} at least [[watts]] W"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=controller"
+    },
+    {
+      "type": "number",
+      "name": "watts",
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "placeholder": {
+        "en": "Watts"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1770 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "community.goe.controller",
+  "version": "0.1.2",
+  "compatibility": ">=12.4.5",
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "sdk": 3,
+  "brandColor": "#087A87",
+  "name": {
+    "en": "go-e Controller Community"
+  },
+  "description": {
+    "en": "Independent local read-only go-e Controller energy meter integration for Homey Pro."
+  },
+  "category": "energy",
+  "tags": {
+    "en": [
+      "go-e",
+      "energy",
+      "solar",
+      "smart meter",
+      "grid"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "permissions": [],
+  "author": {
+    "name": "Community contributors"
+  },
+  "api": {
+    "diagnostics": {
+      "method": "GET",
+      "path": "/diagnostics",
+      "public": false
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "surplus_above",
+        "title": {
+          "en": "Solar surplus crosses above threshold"
+        },
+        "titleFormatted": {
+          "en": "Grid export crosses above [[watts]] W"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=controller"
+          },
+          {
+            "type": "number",
+            "name": "watts",
+            "min": 0,
+            "max": 100000,
+            "step": 1,
+            "placeholder": {
+              "en": "Watts"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "surplus",
+            "type": "number",
+            "title": {
+              "en": "Grid export (W)"
+            },
+            "example": 1200
+          }
+        ]
+      },
+      {
+        "id": "surplus_below",
+        "title": {
+          "en": "Solar surplus crosses below threshold"
+        },
+        "titleFormatted": {
+          "en": "Grid export crosses below [[watts]] W"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=controller"
+          },
+          {
+            "type": "number",
+            "name": "watts",
+            "min": 0,
+            "max": 100000,
+            "step": 1,
+            "placeholder": {
+              "en": "Watts"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "surplus",
+            "type": "number",
+            "title": {
+              "en": "Grid export (W)"
+            },
+            "example": 1200
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "surplus_available",
+        "title": {
+          "en": "Grid export !{{is|is not}} at least threshold"
+        },
+        "titleFormatted": {
+          "en": "Grid export !{{is|is not}} at least [[watts]] W"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=controller"
+          },
+          {
+            "type": "number",
+            "name": "watts",
+            "min": 0,
+            "max": 100000,
+            "step": 1,
+            "placeholder": {
+              "en": "Watts"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "go-e Controller / Grid meter"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "measure_power",
+        "meter_power.imported",
+        "meter_power.exported",
+        "measure_goe_power.grid_import",
+        "measure_goe_power.grid_export",
+        "goe_sample",
+        "measure_goe_power.home",
+        "meter_goe_energy.home_in",
+        "meter_goe_energy.home_out",
+        "measure_goe_power.car",
+        "meter_goe_energy.car_in",
+        "meter_goe_energy.car_out",
+        "measure_goe_power.solar",
+        "meter_goe_energy.solar_in",
+        "meter_goe_energy.solar_out",
+        "measure_goe_power.battery",
+        "meter_goe_energy.battery_in",
+        "meter_goe_energy.battery_out",
+        "measure_goe_power.relay",
+        "meter_goe_energy.relay_in",
+        "meter_goe_energy.relay_out",
+        "measure_goe_power.category1",
+        "meter_goe_energy.category1_in",
+        "meter_goe_energy.category1_out",
+        "measure_goe_power.category2",
+        "meter_goe_energy.category2_in",
+        "meter_goe_energy.category2_out",
+        "measure_goe_power.category3",
+        "meter_goe_energy.category3_in",
+        "meter_goe_energy.category3_out",
+        "measure_goe_power.category4",
+        "meter_goe_energy.category4_in",
+        "meter_goe_energy.category4_out",
+        "measure_goe_power.category5",
+        "meter_goe_energy.category5_in",
+        "meter_goe_energy.category5_out",
+        "measure_goe_power.category6",
+        "meter_goe_energy.category6_in",
+        "meter_goe_energy.category6_out",
+        "measure_goe_power.category7",
+        "meter_goe_energy.category7_in",
+        "meter_goe_energy.category7_out",
+        "measure_goe_power.category8",
+        "meter_goe_energy.category8_in",
+        "meter_goe_energy.category8_out",
+        "measure_goe_power.category9",
+        "meter_goe_energy.category9_in",
+        "meter_goe_energy.category9_out",
+        "measure_goe_power.category10",
+        "meter_goe_energy.category10_in",
+        "meter_goe_energy.category10_out",
+        "measure_goe_power.category11",
+        "meter_goe_energy.category11_in",
+        "meter_goe_energy.category11_out",
+        "measure_goe_power.category12",
+        "meter_goe_energy.category12_in",
+        "meter_goe_energy.category12_out",
+        "measure_goe_power.category13",
+        "meter_goe_energy.category13_in",
+        "meter_goe_energy.category13_out",
+        "measure_goe_power.category14",
+        "meter_goe_energy.category14_in",
+        "meter_goe_energy.category14_out",
+        "measure_goe_power.category15",
+        "meter_goe_energy.category15_in",
+        "meter_goe_energy.category15_out",
+        "measure_goe_power.category16",
+        "meter_goe_energy.category16_in",
+        "meter_goe_energy.category16_out",
+        "measure_current.home_l1",
+        "measure_current.home_l2",
+        "measure_current.home_l3",
+        "measure_current.home_n",
+        "measure_current.grid_l1",
+        "measure_current.grid_l2",
+        "measure_current.grid_l3",
+        "measure_current.grid_n",
+        "measure_current.car_l1",
+        "measure_current.car_l2",
+        "measure_current.car_l3",
+        "measure_current.car_n",
+        "measure_current.solar_l1",
+        "measure_current.solar_l2",
+        "measure_current.solar_l3",
+        "measure_current.solar_n",
+        "measure_current.battery_l1",
+        "measure_current.battery_l2",
+        "measure_current.battery_l3",
+        "measure_current.battery_n",
+        "measure_current.relay_l1",
+        "measure_current.relay_l2",
+        "measure_current.relay_l3",
+        "measure_current.relay_n",
+        "measure_current.category1_l1",
+        "measure_current.category1_l2",
+        "measure_current.category1_l3",
+        "measure_current.category1_n",
+        "measure_current.category2_l1",
+        "measure_current.category2_l2",
+        "measure_current.category2_l3",
+        "measure_current.category2_n",
+        "measure_current.category3_l1",
+        "measure_current.category3_l2",
+        "measure_current.category3_l3",
+        "measure_current.category3_n",
+        "measure_current.category4_l1",
+        "measure_current.category4_l2",
+        "measure_current.category4_l3",
+        "measure_current.category4_n",
+        "measure_current.category5_l1",
+        "measure_current.category5_l2",
+        "measure_current.category5_l3",
+        "measure_current.category5_n",
+        "measure_current.category6_l1",
+        "measure_current.category6_l2",
+        "measure_current.category6_l3",
+        "measure_current.category6_n",
+        "measure_current.category7_l1",
+        "measure_current.category7_l2",
+        "measure_current.category7_l3",
+        "measure_current.category7_n",
+        "measure_current.category8_l1",
+        "measure_current.category8_l2",
+        "measure_current.category8_l3",
+        "measure_current.category8_n",
+        "measure_current.category9_l1",
+        "measure_current.category9_l2",
+        "measure_current.category9_l3",
+        "measure_current.category9_n",
+        "measure_current.category10_l1",
+        "measure_current.category10_l2",
+        "measure_current.category10_l3",
+        "measure_current.category10_n",
+        "measure_current.category11_l1",
+        "measure_current.category11_l2",
+        "measure_current.category11_l3",
+        "measure_current.category11_n",
+        "measure_current.category12_l1",
+        "measure_current.category12_l2",
+        "measure_current.category12_l3",
+        "measure_current.category12_n",
+        "measure_current.category13_l1",
+        "measure_current.category13_l2",
+        "measure_current.category13_l3",
+        "measure_current.category13_n",
+        "measure_current.category14_l1",
+        "measure_current.category14_l2",
+        "measure_current.category14_l3",
+        "measure_current.category14_n",
+        "measure_current.category15_l1",
+        "measure_current.category15_l2",
+        "measure_current.category15_l3",
+        "measure_current.category15_n",
+        "measure_current.category16_l1",
+        "measure_current.category16_l2",
+        "measure_current.category16_l3",
+        "measure_current.category16_n",
+        "measure_voltage.v1_l1",
+        "measure_voltage.v1_l2",
+        "measure_voltage.v1_l3",
+        "measure_voltage.v1_n",
+        "measure_voltage.v2_l1",
+        "measure_voltage.v2_l2",
+        "measure_voltage.v2_l3",
+        "measure_voltage.v2_n",
+        "measure_voltage.v3_l1",
+        "measure_voltage.v3_l2",
+        "measure_voltage.v3_l3",
+        "measure_voltage.v3_n",
+        "measure_voltage.v4_l1",
+        "measure_voltage.v4_l2",
+        "measure_voltage.v4_l3",
+        "measure_voltage.v4_n",
+        "measure_current.clamp1",
+        "measure_goe_power.clamp1",
+        "measure_goe_pf.clamp1",
+        "measure_current.clamp2",
+        "measure_goe_power.clamp2",
+        "measure_goe_pf.clamp2",
+        "measure_current.clamp3",
+        "measure_goe_power.clamp3",
+        "measure_goe_pf.clamp3",
+        "measure_current.clamp4",
+        "measure_goe_power.clamp4",
+        "measure_goe_pf.clamp4",
+        "measure_current.clamp5",
+        "measure_goe_power.clamp5",
+        "measure_goe_pf.clamp5",
+        "measure_current.clamp6",
+        "measure_goe_power.clamp6",
+        "measure_goe_pf.clamp6",
+        "measure_goe_rssi",
+        "measure_goe_uptime",
+        "measure_goe_reboots",
+        "measure_goe_brightness",
+        "measure_goe_modbus_reads",
+        "measure_goe_modbus_writes",
+        "measure_goe_tariff"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "Grid power (import + / export −)"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_power.imported": {
+          "title": {
+            "en": "Grid import energy"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_power.exported": {
+          "title": {
+            "en": "Grid export energy"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.grid_import": {
+          "title": {
+            "en": "Grid import"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.grid_export": {
+          "title": {
+            "en": "Grid export / surplus"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "goe_sample": {
+          "title": {
+            "en": "Last successful read (UTC)"
+          },
+          "icon": "/assets/energy-icons/ladetimer.svg"
+        },
+        "measure_goe_power.home": {
+          "title": {
+            "en": "Home power"
+          },
+          "icon": "/assets/energy-icons/smart-home.svg"
+        },
+        "meter_goe_energy.home_in": {
+          "title": {
+            "en": "Home energy in"
+          },
+          "icon": "/assets/energy-icons/smart-home.svg"
+        },
+        "meter_goe_energy.home_out": {
+          "title": {
+            "en": "Home energy out"
+          },
+          "icon": "/assets/energy-icons/smart-home.svg"
+        },
+        "measure_goe_power.car": {
+          "title": {
+            "en": "Car power"
+          },
+          "icon": "/assets/energy-icons/gemini.svg"
+        },
+        "meter_goe_energy.car_in": {
+          "title": {
+            "en": "Car energy in"
+          },
+          "icon": "/assets/energy-icons/gemini.svg"
+        },
+        "meter_goe_energy.car_out": {
+          "title": {
+            "en": "Car energy out"
+          },
+          "icon": "/assets/energy-icons/gemini.svg"
+        },
+        "measure_goe_power.solar": {
+          "title": {
+            "en": "Solar power"
+          },
+          "icon": "/assets/energy-icons/photovoltaik.svg"
+        },
+        "meter_goe_energy.solar_in": {
+          "title": {
+            "en": "Solar energy in"
+          },
+          "icon": "/assets/energy-icons/photovoltaik.svg"
+        },
+        "meter_goe_energy.solar_out": {
+          "title": {
+            "en": "Solar energy out"
+          },
+          "icon": "/assets/energy-icons/photovoltaik.svg"
+        },
+        "measure_goe_power.battery": {
+          "title": {
+            "en": "Battery power"
+          },
+          "icon": "/assets/energy-icons/goe-bms.svg"
+        },
+        "meter_goe_energy.battery_in": {
+          "title": {
+            "en": "Battery energy in"
+          },
+          "icon": "/assets/energy-icons/goe-bms.svg"
+        },
+        "meter_goe_energy.battery_out": {
+          "title": {
+            "en": "Battery energy out"
+          },
+          "icon": "/assets/energy-icons/goe-bms.svg"
+        },
+        "measure_goe_power.relay": {
+          "title": {
+            "en": "Relay power"
+          },
+          "icon": "/assets/energy-icons/dyn-load-balancing.svg"
+        },
+        "meter_goe_energy.relay_in": {
+          "title": {
+            "en": "Relay energy in"
+          },
+          "icon": "/assets/energy-icons/dyn-load-balancing.svg"
+        },
+        "meter_goe_energy.relay_out": {
+          "title": {
+            "en": "Relay energy out"
+          },
+          "icon": "/assets/energy-icons/dyn-load-balancing.svg"
+        },
+        "measure_goe_power.category1": {
+          "title": {
+            "en": "Category1 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category1_in": {
+          "title": {
+            "en": "Category1 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category1_out": {
+          "title": {
+            "en": "Category1 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category2": {
+          "title": {
+            "en": "Category2 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category2_in": {
+          "title": {
+            "en": "Category2 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category2_out": {
+          "title": {
+            "en": "Category2 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category3": {
+          "title": {
+            "en": "Category3 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category3_in": {
+          "title": {
+            "en": "Category3 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category3_out": {
+          "title": {
+            "en": "Category3 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category4": {
+          "title": {
+            "en": "Category4 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category4_in": {
+          "title": {
+            "en": "Category4 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category4_out": {
+          "title": {
+            "en": "Category4 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category5": {
+          "title": {
+            "en": "Category5 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category5_in": {
+          "title": {
+            "en": "Category5 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category5_out": {
+          "title": {
+            "en": "Category5 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category6": {
+          "title": {
+            "en": "Category6 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category6_in": {
+          "title": {
+            "en": "Category6 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category6_out": {
+          "title": {
+            "en": "Category6 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category7": {
+          "title": {
+            "en": "Category7 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category7_in": {
+          "title": {
+            "en": "Category7 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category7_out": {
+          "title": {
+            "en": "Category7 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category8": {
+          "title": {
+            "en": "Category8 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category8_in": {
+          "title": {
+            "en": "Category8 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category8_out": {
+          "title": {
+            "en": "Category8 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category9": {
+          "title": {
+            "en": "Category9 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category9_in": {
+          "title": {
+            "en": "Category9 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category9_out": {
+          "title": {
+            "en": "Category9 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category10": {
+          "title": {
+            "en": "Category10 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category10_in": {
+          "title": {
+            "en": "Category10 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category10_out": {
+          "title": {
+            "en": "Category10 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category11": {
+          "title": {
+            "en": "Category11 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category11_in": {
+          "title": {
+            "en": "Category11 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category11_out": {
+          "title": {
+            "en": "Category11 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category12": {
+          "title": {
+            "en": "Category12 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category12_in": {
+          "title": {
+            "en": "Category12 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category12_out": {
+          "title": {
+            "en": "Category12 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category13": {
+          "title": {
+            "en": "Category13 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category13_in": {
+          "title": {
+            "en": "Category13 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category13_out": {
+          "title": {
+            "en": "Category13 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category14": {
+          "title": {
+            "en": "Category14 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category14_in": {
+          "title": {
+            "en": "Category14 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category14_out": {
+          "title": {
+            "en": "Category14 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category15": {
+          "title": {
+            "en": "Category15 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category15_in": {
+          "title": {
+            "en": "Category15 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category15_out": {
+          "title": {
+            "en": "Category15 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_goe_power.category16": {
+          "title": {
+            "en": "Category16 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "meter_goe_energy.category16_in": {
+          "title": {
+            "en": "Category16 energy in"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "meter_goe_energy.category16_out": {
+          "title": {
+            "en": "Category16 energy out"
+          },
+          "icon": "/assets/energy-icons/load-balancing.svg"
+        },
+        "measure_current.home_l1": {
+          "title": {
+            "en": "Home L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.home_l2": {
+          "title": {
+            "en": "Home L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.home_l3": {
+          "title": {
+            "en": "Home L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.home_n": {
+          "title": {
+            "en": "Home N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.grid_l1": {
+          "title": {
+            "en": "Grid L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.grid_l2": {
+          "title": {
+            "en": "Grid L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.grid_l3": {
+          "title": {
+            "en": "Grid L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.grid_n": {
+          "title": {
+            "en": "Grid N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.car_l1": {
+          "title": {
+            "en": "Car L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.car_l2": {
+          "title": {
+            "en": "Car L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.car_l3": {
+          "title": {
+            "en": "Car L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.car_n": {
+          "title": {
+            "en": "Car N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.solar_l1": {
+          "title": {
+            "en": "Solar L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.solar_l2": {
+          "title": {
+            "en": "Solar L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.solar_l3": {
+          "title": {
+            "en": "Solar L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.solar_n": {
+          "title": {
+            "en": "Solar N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.battery_l1": {
+          "title": {
+            "en": "Battery L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.battery_l2": {
+          "title": {
+            "en": "Battery L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.battery_l3": {
+          "title": {
+            "en": "Battery L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.battery_n": {
+          "title": {
+            "en": "Battery N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.relay_l1": {
+          "title": {
+            "en": "Relay L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.relay_l2": {
+          "title": {
+            "en": "Relay L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.relay_l3": {
+          "title": {
+            "en": "Relay L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.relay_n": {
+          "title": {
+            "en": "Relay N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category1_l1": {
+          "title": {
+            "en": "Category1 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category1_l2": {
+          "title": {
+            "en": "Category1 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category1_l3": {
+          "title": {
+            "en": "Category1 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category1_n": {
+          "title": {
+            "en": "Category1 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category2_l1": {
+          "title": {
+            "en": "Category2 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category2_l2": {
+          "title": {
+            "en": "Category2 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category2_l3": {
+          "title": {
+            "en": "Category2 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category2_n": {
+          "title": {
+            "en": "Category2 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category3_l1": {
+          "title": {
+            "en": "Category3 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category3_l2": {
+          "title": {
+            "en": "Category3 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category3_l3": {
+          "title": {
+            "en": "Category3 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category3_n": {
+          "title": {
+            "en": "Category3 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category4_l1": {
+          "title": {
+            "en": "Category4 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category4_l2": {
+          "title": {
+            "en": "Category4 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category4_l3": {
+          "title": {
+            "en": "Category4 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category4_n": {
+          "title": {
+            "en": "Category4 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category5_l1": {
+          "title": {
+            "en": "Category5 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category5_l2": {
+          "title": {
+            "en": "Category5 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category5_l3": {
+          "title": {
+            "en": "Category5 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category5_n": {
+          "title": {
+            "en": "Category5 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category6_l1": {
+          "title": {
+            "en": "Category6 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category6_l2": {
+          "title": {
+            "en": "Category6 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category6_l3": {
+          "title": {
+            "en": "Category6 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category6_n": {
+          "title": {
+            "en": "Category6 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category7_l1": {
+          "title": {
+            "en": "Category7 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category7_l2": {
+          "title": {
+            "en": "Category7 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category7_l3": {
+          "title": {
+            "en": "Category7 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category7_n": {
+          "title": {
+            "en": "Category7 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category8_l1": {
+          "title": {
+            "en": "Category8 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category8_l2": {
+          "title": {
+            "en": "Category8 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category8_l3": {
+          "title": {
+            "en": "Category8 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category8_n": {
+          "title": {
+            "en": "Category8 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category9_l1": {
+          "title": {
+            "en": "Category9 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category9_l2": {
+          "title": {
+            "en": "Category9 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category9_l3": {
+          "title": {
+            "en": "Category9 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category9_n": {
+          "title": {
+            "en": "Category9 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category10_l1": {
+          "title": {
+            "en": "Category10 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category10_l2": {
+          "title": {
+            "en": "Category10 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category10_l3": {
+          "title": {
+            "en": "Category10 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category10_n": {
+          "title": {
+            "en": "Category10 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category11_l1": {
+          "title": {
+            "en": "Category11 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category11_l2": {
+          "title": {
+            "en": "Category11 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category11_l3": {
+          "title": {
+            "en": "Category11 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category11_n": {
+          "title": {
+            "en": "Category11 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category12_l1": {
+          "title": {
+            "en": "Category12 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category12_l2": {
+          "title": {
+            "en": "Category12 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category12_l3": {
+          "title": {
+            "en": "Category12 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category12_n": {
+          "title": {
+            "en": "Category12 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category13_l1": {
+          "title": {
+            "en": "Category13 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category13_l2": {
+          "title": {
+            "en": "Category13 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category13_l3": {
+          "title": {
+            "en": "Category13 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category13_n": {
+          "title": {
+            "en": "Category13 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category14_l1": {
+          "title": {
+            "en": "Category14 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category14_l2": {
+          "title": {
+            "en": "Category14 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category14_l3": {
+          "title": {
+            "en": "Category14 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category14_n": {
+          "title": {
+            "en": "Category14 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category15_l1": {
+          "title": {
+            "en": "Category15 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category15_l2": {
+          "title": {
+            "en": "Category15 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category15_l3": {
+          "title": {
+            "en": "Category15 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category15_n": {
+          "title": {
+            "en": "Category15 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category16_l1": {
+          "title": {
+            "en": "Category16 L1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category16_l2": {
+          "title": {
+            "en": "Category16 L2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category16_l3": {
+          "title": {
+            "en": "Category16 L3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.category16_n": {
+          "title": {
+            "en": "Category16 N current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v1_l1": {
+          "title": {
+            "en": "Voltage sensor 1 L1"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v1_l2": {
+          "title": {
+            "en": "Voltage sensor 1 L2"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v1_l3": {
+          "title": {
+            "en": "Voltage sensor 1 L3"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v1_n": {
+          "title": {
+            "en": "Voltage sensor 1 N"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v2_l1": {
+          "title": {
+            "en": "Voltage sensor 2 L1"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v2_l2": {
+          "title": {
+            "en": "Voltage sensor 2 L2"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v2_l3": {
+          "title": {
+            "en": "Voltage sensor 2 L3"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v2_n": {
+          "title": {
+            "en": "Voltage sensor 2 N"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v3_l1": {
+          "title": {
+            "en": "Voltage sensor 3 L1"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v3_l2": {
+          "title": {
+            "en": "Voltage sensor 3 L2"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v3_l3": {
+          "title": {
+            "en": "Voltage sensor 3 L3"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v3_n": {
+          "title": {
+            "en": "Voltage sensor 3 N"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v4_l1": {
+          "title": {
+            "en": "Voltage sensor 4 L1"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v4_l2": {
+          "title": {
+            "en": "Voltage sensor 4 L2"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v4_l3": {
+          "title": {
+            "en": "Voltage sensor 4 L3"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_voltage.v4_n": {
+          "title": {
+            "en": "Voltage sensor 4 N"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.clamp1": {
+          "title": {
+            "en": "CT 1 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_power.clamp1": {
+          "title": {
+            "en": "CT 1 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_pf.clamp1": {
+          "title": {
+            "en": "CT 1 power factor"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.clamp2": {
+          "title": {
+            "en": "CT 2 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_power.clamp2": {
+          "title": {
+            "en": "CT 2 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_pf.clamp2": {
+          "title": {
+            "en": "CT 2 power factor"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.clamp3": {
+          "title": {
+            "en": "CT 3 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_power.clamp3": {
+          "title": {
+            "en": "CT 3 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_pf.clamp3": {
+          "title": {
+            "en": "CT 3 power factor"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.clamp4": {
+          "title": {
+            "en": "CT 4 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_power.clamp4": {
+          "title": {
+            "en": "CT 4 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_pf.clamp4": {
+          "title": {
+            "en": "CT 4 power factor"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.clamp5": {
+          "title": {
+            "en": "CT 5 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_power.clamp5": {
+          "title": {
+            "en": "CT 5 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_pf.clamp5": {
+          "title": {
+            "en": "CT 5 power factor"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_current.clamp6": {
+          "title": {
+            "en": "CT 6 current"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_power.clamp6": {
+          "title": {
+            "en": "CT 6 power"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_pf.clamp6": {
+          "title": {
+            "en": "CT 6 power factor"
+          },
+          "icon": "/assets/energy-icons/current-measurement.svg"
+        },
+        "measure_goe_rssi": {
+          "title": {
+            "en": "Wi-Fi signal"
+          },
+          "icon": "/assets/energy-icons/wlan-hotspot.svg"
+        },
+        "measure_goe_uptime": {
+          "title": {
+            "en": "Uptime"
+          },
+          "icon": "/assets/energy-icons/ladetimer.svg"
+        },
+        "measure_goe_reboots": {
+          "title": {
+            "en": "Reboots"
+          },
+          "icon": "/assets/energy-icons/backend.svg"
+        },
+        "measure_goe_brightness": {
+          "title": {
+            "en": "Display brightness sensor"
+          },
+          "icon": "/assets/energy-icons/photovoltaik.svg"
+        },
+        "measure_goe_modbus_reads": {
+          "title": {
+            "en": "Modbus read operations"
+          },
+          "icon": "/assets/energy-icons/api.svg"
+        },
+        "measure_goe_modbus_writes": {
+          "title": {
+            "en": "Modbus write operations"
+          },
+          "icon": "/assets/energy-icons/api.svg"
+        },
+        "measure_goe_tariff": {
+          "title": {
+            "en": "Reported tariff"
+          },
+          "icon": "/assets/energy-icons/flex-rates.svg"
+        }
+      },
+      "energy": {
+        "cumulative": true,
+        "cumulativeImportedCapability": "meter_power.imported",
+        "cumulativeExportedCapability": "meter_power.exported"
+      },
+      "images": {
+        "small": "/drivers/controller/assets/images/small.png",
+        "large": "/drivers/controller/assets/images/large.png",
+        "xlarge": "/drivers/controller/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "connect"
+        }
+      ],
+      "id": "controller",
+      "settings": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "Controller address"
+          },
+          "value": "",
+          "hint": {
+            "en": "Private IPv4 or .local hostname. A discovered matching serial is preferred."
+          },
+          "highlight": true
+        },
+        {
+          "id": "interval",
+          "type": "number",
+          "label": {
+            "en": "Poll interval (seconds)"
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "step": 1
+        },
+        {
+          "id": "firmware",
+          "type": "label",
+          "label": {
+            "en": "Verified firmware"
+          },
+          "value": "Unknown"
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "goe_sample": {
+      "type": "string",
+      "title": {
+        "en": "Last successful read (UTC)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/energy-icons/ladetimer.svg"
+    },
+    "measure_goe_brightness": {
+      "type": "number",
+      "title": {
+        "en": "Brightness sensor"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": false,
+      "icon": "/assets/energy-icons/photovoltaik.svg"
+    },
+    "measure_goe_modbus_reads": {
+      "type": "number",
+      "title": {
+        "en": "Modbus reads"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": false,
+      "icon": "/assets/energy-icons/api.svg"
+    },
+    "measure_goe_modbus_writes": {
+      "type": "number",
+      "title": {
+        "en": "Modbus writes"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": false,
+      "icon": "/assets/energy-icons/api.svg"
+    },
+    "measure_goe_pf": {
+      "type": "number",
+      "title": {
+        "en": "Power factor"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 3,
+      "insights": true,
+      "icon": "/assets/energy-icons/current-measurement.svg"
+    },
+    "measure_goe_power": {
+      "type": "number",
+      "title": {
+        "en": "Power"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": true,
+      "units": {
+        "en": "W"
+      },
+      "icon": "/assets/energy-icons/current-measurement.svg"
+    },
+    "measure_goe_reboots": {
+      "type": "number",
+      "title": {
+        "en": "Reboots"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": true,
+      "icon": "/assets/energy-icons/backend.svg"
+    },
+    "measure_goe_rssi": {
+      "type": "number",
+      "title": {
+        "en": "Signal"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": true,
+      "units": {
+        "en": "dBm"
+      },
+      "icon": "/assets/energy-icons/wlan-hotspot.svg"
+    },
+    "measure_goe_tariff": {
+      "type": "number",
+      "title": {
+        "en": "Reported tariff"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 3,
+      "insights": true,
+      "units": {
+        "en": "ct/kWh"
+      },
+      "icon": "/assets/energy-icons/flex-rates.svg"
+    },
+    "measure_goe_uptime": {
+      "type": "number",
+      "title": {
+        "en": "Uptime"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": false,
+      "units": {
+        "en": "s"
+      },
+      "icon": "/assets/energy-icons/ladetimer.svg"
+    },
+    "meter_goe_energy": {
+      "type": "number",
+      "title": {
+        "en": "Energy"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 3,
+      "insights": true,
+      "units": {
+        "en": "kWh"
+      },
+      "icon": "/assets/energy-icons/load-balancing.svg"
+    }
+  },
+  "discovery": {
+    "goe-controller": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "go-e_controller",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.serial}}",
+      "conditions": [
+        [
+          {
+            "field": "txt.devicetype",
+            "match": {
+              "type": "string",
+              "value": "controller"
+            }
+          }
+        ]
+      ]
+    }
+  }
+}

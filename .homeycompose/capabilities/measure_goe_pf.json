@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Power factor"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "decimals": 3,
+  "insights": true,
+  "icon": "/assets/energy-icons/current-measurement.svg"
+}

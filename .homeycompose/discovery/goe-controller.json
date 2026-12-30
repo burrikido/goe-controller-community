@@ -1,0 +1,19 @@
+{
+  "type": "mdns-sd",
+  "mdns-sd": {
+    "name": "go-e_controller",
+    "protocol": "tcp"
+  },
+  "id": "{{txt.serial}}",
+  "conditions": [
+    [
+      {
+        "field": "txt.devicetype",
+        "match": {
+          "type": "string",
+          "value": "controller"
+        }
+      }
+    ]
+  ]
+}
